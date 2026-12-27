@@ -1,0 +1,13 @@
+{
+  "cli": { "appVersionSource": "local" },
+  "build": {
+    "demo": {
+      "distribution": "internal",
+      "android": { "buildType": "apk" },
+      "env": {
+        "EXPO_PUBLIC_DEMO": "true",
+        "EXPO_PUBLIC_API_URL": "https://home-materials-demo.onrender.com"
+      }
+    }
+  }
+}

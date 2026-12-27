@@ -1,0 +1,42 @@
+# Everything that Render needs to run the demonstration: https://render.com/docs/blueprint-spec
+# One service delivers the app at "/", the administration at "/admin" and the API at "/api/v1".
+services:
+  - type: web
+    name: home-materials-demo
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npx --yes pnpm@10.11.0 install --frozen-lockfile && npx --yes pnpm@10.11.0 run build
+    # The first command makes the rules, indexes and made-up data once. Later it only checks them.
+    startCommand: cd apps/api && export PUBLIC_URL="${PUBLIC_URL:-$RENDER_EXTERNAL_URL}" && node dist/demo-data.js && exec node dist/server.js
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.22.0
+      - key: NODE_ENV
+        value: staging
+      - key: LOG_LEVEL
+        value: info
+      # Render asks for this address once. It comes from MongoDB Atlas.
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: OTP_PEPPER
+        generateValue: true
+      - key: FIELD_ENCRYPTION_KEY
+        generateValue: true
+      - key: DEMO_ADMIN_PASSWORD
+        generateValue: true
+      - key: SMS_PROVIDER
+        value: demo
+      - key: DEMO_CODE
+        value: "123456"
+      - key: STORAGE_PROVIDER
+        value: database
+      - key: RUN_JOBS
+        value: "true"
+      - key: WEB_FOLDER
+        value: ../../dist/web
+      - key: TRUST_PROXY
+        value: "1"

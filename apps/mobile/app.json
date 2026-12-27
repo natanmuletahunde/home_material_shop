@@ -1,0 +1,31 @@
+{
+  "expo": {
+    "name": "Home Materials",
+    "slug": "home-materials",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "icon": "./assets/icon.png",
+    "android": {
+      "package": "com.homematerials.demo",
+      "adaptiveIcon": { "foregroundImage": "./assets/icon-front.png", "backgroundColor": "#0F6B4F" }
+    },
+    "platforms": ["android", "ios", "web"],
+    "plugins": [
+      "expo-localization",
+      "expo-secure-store",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Take photos of documents, deliveries and goods.",
+          "photosPermission": "Choose photos of documents, deliveries and goods.",
+          "microphonePermission": false
+        }
+      ],
+      ["expo-location", { "locationWhenInUsePermission": "Set the location of your shop or delivery site." }]
+    ],
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}

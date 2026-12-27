@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "jsxImportSource": "nativewind",
+    "lib": ["ES2023", "DOM"],
+    "types": ["jest", "node"]
+  },
+  "include": ["App.tsx", "index.ts", "nativewind-env.d.ts", "src", "test"]
+}

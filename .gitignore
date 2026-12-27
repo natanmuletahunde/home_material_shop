@@ -1,0 +1,28 @@
+node_modules/
+dist/
+build/
+coverage/
+.expo/
+android/
+ios/
+*.log
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.p8
+*.p12
+*.jks
+*.keystore
+google-services.json
+GoogleService-Info.plist
+*firebase-adminsdk*.json
+
+# Local development database and fake SMS
+.dev/
+
+
+# Copies of the database hold personal data
+backups/

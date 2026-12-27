@@ -1,0 +1,19 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "database", "runtimeExecutable": "pnpm", "runtimeArgs": ["run", "db:dev"], "port": 27018 },
+    {
+      "name": "demo",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["scripts/demo.mjs", "--no-build"],
+      "port": 4100
+    },
+    { "name": "api", "runtimeExecutable": "pnpm", "runtimeArgs": ["run", "dev:api"], "port": 4000 },
+    {
+      "name": "mobile-web",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--filter", "@hm/mobile", "web"],
+      "port": 8081
+    }
+  ]
+}

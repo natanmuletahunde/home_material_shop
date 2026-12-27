@@ -1,0 +1,47 @@
+/** Every error code the API can return, with its HTTP status. Apps decide what to do from the code. */
+export const ERROR_STATUS = {
+  VALIDATION: 400,
+  UNAUTHENTICATED: 401,
+  OTP_INVALID: 401,
+  SESSION_REUSED: 401,
+  FORBIDDEN: 403,
+  ACCOUNT_BLOCKED: 403,
+  ADMIN_LOGIN_REQUIRED: 403,
+  NOT_FOUND: 404,
+  IN_USE: 409,
+  ALREADY_EXISTS: 409,
+  TIN_TAKEN: 409,
+  OUT_OF_STOCK: 409,
+  IDEMPOTENCY_MISMATCH: 409,
+  VERSION_CONFLICT: 409,
+  QUOTE_CHANGED: 409,
+  REFERENCE_USED: 409,
+  CASH_LIMIT: 422,
+  PRICE_EXPIRED: 422,
+  SUPPLIER_UNAVAILABLE: 422,
+  WINDOW_NOT_ALLOWED: 422,
+  OVER_AMOUNT_DUE: 422,
+  REFUND_TOO_LARGE: 422,
+  CODE_INVALID: 422,
+  WINDOW_CLOSED: 422,
+  REVISION_USED: 422,
+  REFERENCE_REQUIRED: 422,
+  INVALID_STATUS: 422,
+  CHECKS_INCOMPLETE: 422,
+  UPLOAD_INVALID: 422,
+  LICENCE_NEEDED: 422,
+  BELOW_RESERVED: 422,
+  REGISTRATION_REQUIRED: 422,
+  RATE_LIMITED: 429,
+  OTP_TOO_MANY: 429,
+  INTERNAL: 500,
+} as const;
+export type ErrorCode = keyof typeof ERROR_STATUS;
+
+export interface ApiErrorBody {
+  code: ErrorCode;
+  message: string;
+  fields?: Array<{ path: string; message: string }>;
+  details?: Record<string, unknown>;
+  requestId: string;
+}

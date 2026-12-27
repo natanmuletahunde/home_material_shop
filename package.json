@@ -1,0 +1,32 @@
+{
+  "name": "home-materials",
+  "private": true,
+  "packageManager": "pnpm@10.11.0",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "build": "node scripts/build.mjs",
+    "demo": "node scripts/demo.mjs",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "typecheck": "pnpm -r run typecheck",
+    "test": "pnpm -r run test",
+    "db:dev": "node scripts/dev-db.mjs",
+    "db:setup": "pnpm --filter @hm/api db:setup",
+    "db:seed": "pnpm --filter @hm/api db:seed",
+    "db:backup": "pnpm --filter @hm/api db:backup",
+    "db:restore": "pnpm --filter @hm/api db:restore",
+    "admin:create": "pnpm --filter @hm/api admin:create",
+    "dev:api": "pnpm --filter @hm/api dev",
+    "dev:worker": "pnpm --filter @hm/api dev:worker",
+    "dev:mobile": "pnpm --filter @hm/mobile start"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "@types/node": "^22.0.0",
+    "typescript": "~6.0.3"
+  }
+}

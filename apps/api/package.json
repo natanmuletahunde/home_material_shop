@@ -1,0 +1,46 @@
+{
+  "name": "@hm/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --env-file=.env src/server.ts",
+    "dev:worker": "tsx watch --env-file=.env src/worker.ts",
+    "build": "esbuild src/server.ts src/worker.ts src/scripts/demo-data.ts src/scripts/db-setup.ts src/scripts/create-admin.ts src/scripts/backup.ts src/scripts/restore.ts --entry-names=[name] --bundle --platform=node --format=esm --packages=external --alias:@hm/shared=../../packages/shared/src/index.ts --outdir=dist",
+    "db:setup": "tsx --env-file=.env src/scripts/db-setup.ts",
+    "db:seed": "tsx --env-file=.env src/scripts/db-seed.ts",
+    "db:backup": "tsx --env-file=.env src/scripts/backup.ts",
+    "db:restore": "tsx --env-file=.env src/scripts/restore.ts",
+    "admin:create": "tsx --env-file=.env src/scripts/create-admin.ts",
+    "typecheck": "tsc -p .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@hm/shared": "workspace:*",
+    "@node-rs/argon2": "^2.2.2",
+    "compression": "^1.8.2",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "helmet": "^9.0.0",
+    "jose": "^6.3.1",
+    "mongoose": "^9.13.6",
+    "otpauth": "^9.6.0",
+    "pino": "^10.4.0",
+    "pino-http": "^11.0.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/compression": "^1.8.1",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/supertest": "^7.2.1",
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "esbuild": "^0.28.2",
+    "mongodb-memory-server-core": "^12.1.0",
+    "supertest": "^7.3.2",
+    "tsx": "^4.23.16",
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1"
+  }
+}
